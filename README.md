@@ -67,7 +67,7 @@ The server reads the uploaded file, analyzes the extracted text, then discards t
 Use Python 3.12 and Git. From a terminal on macOS or Linux, run the following commands.
 
 ```bash
-git clone https://github.com/Gani077/AI-Resume-Analyzer.git
+git clone https://github.com/svs-ganesh/AI-Resume-Analyzer.git
 cd AI-Resume-Analyzer
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -124,7 +124,7 @@ Tests use isolated SQLite databases and generated documents. They exercise authe
 The [Blueprint](render.yaml) creates **one Free web service**. Use [Neon Free](https://neon.com/pricing) for persistent PostgreSQL. Render's own free databases expire after 30 days. No paid database, disk or worker is requested by this Blueprint.
 
 1. Sign in to [Neon](https://console.neon.tech/). Create a project on the **Free** plan, preferably in Oregon to match the web service. Choose **Connect** and copy the PostgreSQL connection string, including its SSL parameters. Copy only the URL starting with `postgresql://`. Keep the password private.
-2. Close any old Render setup showing a database or a price. In the [Render dashboard](https://dashboard.render.com/) select **New → Blueprint**, connect **Gani077/AI-Resume-Analyzer** on **main**, and use the root `render.yaml`. Name the Blueprint `ai-resume-analyzer`.
+2. Close any old Render setup showing a database or a price. In the [Render dashboard](https://dashboard.render.com/) select **New → Blueprint**, connect **svs-ganesh/AI-Resume-Analyzer** on **main**, and use the root `render.yaml`. Name the Blueprint `ai-resume-analyzer`.
 3. Paste the Neon URL into **DATABASE_URL** when prompted. Render generates **SECRET_KEY**. Confirm that the only planned resource is a **Free** web service and the estimated charge is **$0** before applying. Stop if a card or paid plan is required.
 4. Wait for startup, then open **/health** on the assigned HTTPS domain. Expect HTTP 200 and `{"status":"healthy"}`. Register, analyze the sample, download the PDF and confirm history persists after a restart. Add the public link above only after verification.
 
@@ -146,4 +146,4 @@ Production requires HTTPS and trusts one forwarding proxy for the scheme. It use
 
 ## Author
 
-[Ganesh (SVSG)](https://github.com/Gani077)
+[Ganesh (SVSG)](https://github.com/svs-ganesh)
